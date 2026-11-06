@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9/8f5EPThGsX+zz8ayA8bSGDYjX94O1nvtpQB8lQjv4='; require-trusted-types-for 'script'; upgrade-insecure-requests; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://yusupov-funnel.abc-absu.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JF9vcFYdy6ykYuIdfk0G/E3ZuR/96PL/XHn6wMJREbw='; require-trusted-types-for 'script'; upgrade-insecure-requests; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://yusupov-funnel.abc-absu.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>[hidden]{display:none!important}html{color-scheme:dark}body{margin:0}img{max-width:100%}</style>
@@ -176,7 +176,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#fff6e1,var(--champagn
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b8a3a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
   background-repeat:no-repeat;background-position:right 10px center}
 .select option{background:var(--popover);color:var(--foreground)}
-.input::placeholder,.textarea::placeholder{color:var(--muted-foreground)}
+.input::placeholder,.textarea::placeholder{color:var(--muted-foreground);font-weight:300;font-size:15px}
 .input:focus-visible,.select:focus-visible,.textarea:focus-visible{border-color:var(--ring);box-shadow:0 0 0 3px rgba(91,233,189,.25);outline:none}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .radio-group{display:grid;gap:8px}
@@ -223,7 +223,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#fff6e1,var(--champagn
 .dialog{--popover:#ffffff;--foreground:#15110f;--muted-foreground:#6c6663;--border:#d8d3cf;--input:#ffffff;--ring:#0fae85;--destructive:#d93a28;--mint:#0a8f6c;
   background:#fff;color:#15110f;color-scheme:light;border-color:transparent;box-shadow:0 30px 90px rgba(0,0,0,.55)}
 .dialog .input,.dialog .select,.dialog .textarea{background-color:#fff;color:#15110f;box-shadow:0 1px 2px rgba(20,16,14,.06)}
-.dialog .input::placeholder,.dialog .textarea::placeholder{color:#a39d99}
+.dialog .input::placeholder,.dialog .textarea::placeholder{color:#b4aeaa;font-weight:300;font-size:15px}
 .dialog .input:focus-visible,.dialog .select:focus-visible,.dialog .textarea:focus-visible{border-color:#0fae85;box-shadow:0 0 0 3px rgba(15,174,133,.22)}
 .dialog .field.bad .input,.dialog .field.bad .select{box-shadow:0 0 0 3px rgba(217,58,40,.15)}
 .dialog .radio-group label{background:#fff;color:#15110f}
@@ -358,11 +358,11 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#fff6e1,var(--champagn
       <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Сайт <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
       <div class="field"><label for="nac">Имя, возраст, город <i>*</i></label>
-        <input class="input" id="nac" name="name_age_city" maxlength="200" type="text" placeholder="Пример: Ахмад, 25, Махачкала" autocomplete="off"><div class="err">Заполните это поле</div></div>
+        <input class="input" id="nac" name="name_age_city" maxlength="200" type="text" placeholder="Пример: Иса, 25, Грозный" autocomplete="off" lang="ru"><div class="latin-warn">Только русские буквы и цифры</div><div class="err">Заполните это поле</div></div>
 
       <div class="field"><label for="dep">Какой депозит для работы? На какую сумму будешь покупать дешевле и продавать дороже? <i>*</i></label>
         <p class="hint">Чем больше, тем больше будешь зарабатывать.</p>
-        <input class="input" id="dep" name="deposit" maxlength="100" type="text" placeholder="Пример: от 20.000 руб."><div class="err">Укажите сумму</div></div>
+        <input class="input" id="dep" name="deposit" maxlength="100" type="text" placeholder="Пример: от 50 000 ₽"><div class="err">Укажите сумму</div></div>
 
       <div class="field"><span class="label">Какой опыт? <i>*</i></span>
         <div class="radio-group">
@@ -372,18 +372,18 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#fff6e1,var(--champagn
         </div><div class="err">Выберите вариант</div></div>
 
       <div class="field"><label for="ig">Ник инстаграма</label>
-        <input class="input" id="ig" name="instagram" maxlength="40" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="en" inputmode="email" placeholder="Пример: ahmad_p2p"><div class="latin-warn">Только английские буквы, цифры и _</div></div>
+        <input class="input" id="ig" name="instagram" maxlength="40" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="en" inputmode="email" placeholder="Пример: isa_trade"><div class="latin-warn">Только английские буквы, цифры и _</div></div>
 
       <div class="field"><label for="tg">Ник Telegram <i>*</i></label>
-        <input class="input" id="tg" name="telegram" maxlength="40" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="en" inputmode="email" placeholder="Пример: @ahmad_p2p"><div class="latin-warn">Только английские буквы, цифры и _</div><div class="err">Укажите ник в Telegram</div></div>
+        <input class="input" id="tg" name="telegram" maxlength="40" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="en" inputmode="email" placeholder="Пример: @isa_trade"><div class="latin-warn">Только английские буквы, цифры и _</div><div class="err">Укажите ник в Telegram</div></div>
 
       <div class="field"><label for="wa">Номер WhatsApp <i>*</i></label>
-        <p class="hint">Пример: 89281488228</p>
-        <div class="phone"><select class="select cc" name="whatsapp_cc" aria-label="Код страны"><option value="+7">RU +7</option><option value="+7">KZ +7</option><option value="+375">BY +375</option><option value="+380">UA +380</option><option value="+998">UZ +998</option><option value="+996">KG +996</option><option value="+992">TJ +992</option><option value="+994">AZ +994</option><option value="+374">AM +374</option><option value="+995">GE +995</option><option value="+90">TR +90</option><option value="+971">AE +971</option></select><input class="input" id="wa" name="whatsapp" maxlength="25" type="tel" inputmode="tel" placeholder="(000) 000-00-00"></div><div class="err">Укажите номер WhatsApp</div></div>
+        <p class="hint">Пример: 89991234567</p>
+        <div class="phone"><select class="select cc" name="whatsapp_cc" aria-label="Код страны"><option value="+7">RU +7</option><option value="+7">KZ +7</option><option value="+375">BY +375</option><option value="+380">UA +380</option><option value="+998">UZ +998</option><option value="+996">KG +996</option><option value="+992">TJ +992</option><option value="+994">AZ +994</option><option value="+374">AM +374</option><option value="+995">GE +995</option><option value="+90">TR +90</option><option value="+971">AE +971</option></select><input class="input" id="wa" name="whatsapp" maxlength="25" type="tel" inputmode="tel" placeholder="(999) 123-45-67"></div><div class="err">Укажите номер WhatsApp</div></div>
 
       <div class="field"><label for="call">Номер для звонков</label>
         <p class="hint">Если не хочешь, чтоб звонили, напиши «Нету». Но если укажешь, то получишь всю информацию первым</p>
-        <div class="phone"><select class="select cc" name="call_cc" aria-label="Код страны"><option value="+7">RU +7</option><option value="+7">KZ +7</option><option value="+375">BY +375</option><option value="+380">UA +380</option><option value="+998">UZ +998</option><option value="+996">KG +996</option><option value="+992">TJ +992</option><option value="+994">AZ +994</option><option value="+374">AM +374</option><option value="+995">GE +995</option><option value="+90">TR +90</option><option value="+971">AE +971</option></select><input class="input" id="call" name="call" maxlength="25" type="text" placeholder="(000) 000-00-00"></div></div>
+        <div class="phone"><select class="select cc" name="call_cc" aria-label="Код страны"><option value="+7">RU +7</option><option value="+7">KZ +7</option><option value="+375">BY +375</option><option value="+380">UA +380</option><option value="+998">UZ +998</option><option value="+996">KG +996</option><option value="+992">TJ +992</option><option value="+994">AZ +994</option><option value="+374">AM +374</option><option value="+995">GE +995</option><option value="+90">TR +90</option><option value="+971">AE +971</option></select><input class="input" id="call" name="call" maxlength="25" type="text" placeholder="(999) 123-45-67"></div></div>
 
       <div class="field"><label for="goal">Какой ждешь идеальный результат после прохождения курса?</label>
         <p class="hint">Пример: хочу дополнительно зарабатывать на смартфоне и быть сам себе хозяин</p>
@@ -521,6 +521,7 @@ function latinOnly(el, bad){
     }
   });
 }
+latinOnly(form.name_age_city, /[^А-Яа-яЁё0-9 ,.\-]/g);
 latinOnly(form.instagram, /[^A-Za-z0-9_.]/g);
 latinOnly(form.telegram, /[^A-Za-z0-9_@]/g);
 
