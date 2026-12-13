@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JF9vcFYdy6ykYuIdfk0G/E3ZuR/96PL/XHn6wMJREbw='; require-trusted-types-for 'script'; upgrade-insecure-requests; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://yusupov-funnel.abc-absu.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MhJr25FYHf1ANH198MIAdAeOZ/o5rlrpyAz99VaJY78='; require-trusted-types-for 'script'; upgrade-insecure-requests; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com https://yusupov-funnel.abc-absu.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>[hidden]{display:none!important}html{color-scheme:dark}body{margin:0}img{max-width:100%}</style>
@@ -436,7 +436,7 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
 // Адрес веб-приложения Google Apps Script (см. apps-script/README.md). Пусто = демо-режим.
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzPe9IAuuMJ0DmAUBz7d63n7A5KpqblkxUNqwXMj74lmVMEkLqWlxiKyKXUY0oBHV-yuw/exec";
 
-// Два бэкенда работают параллельно: ссылка с подписью sig (новый бот) → Cloudflare Worker, ссылка с cuid (BotHelp) → Google Script.
+// Все анкеты — в бота (Cloudflare Worker): со ссылкой из бота и без неё. Старый Google Script (BotHelp) больше не используется (13.12.2026).
 const API_BASE = "https://yusupov-funnel.abc-absu.workers.dev";
 const ov = document.getElementById('ov'), form = document.getElementById('form');
 
@@ -482,19 +482,16 @@ form.video.value = ref.video || '';
 form.utm.value = ref.utm || '';
 form.cuid.value = ref.cuid || '';
 form.sig.value = ref.sig || '';
-const USE_CF = !!(API_BASE && ref.sig); // есть подпись от нового бота → шлём в Cloudflare
+const USE_CF = !!API_BASE; // всегда бот; подпись sig (если есть) бот проверит сам
 const SID = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12));
 form.form_id.value = SID; // номер анкеты: повторная отправка не создаст вторую строку
 let openedAt = 0;
 if (!SCRIPT_URL) document.getElementById('demo').hidden = false;
 
 // Отмечаем переход из бота на сайт: бот увидит статус «visited» (открыл, но не заполнил)
-if (USE_CF && fromUrl.tg_id && q.get('preview') !== 'thanks') {
+if (USE_CF && ref.sig && fromUrl.tg_id && q.get('preview') !== 'thanks') {
   const v = new URLSearchParams({tg_id:ref.tg_id, sig:ref.sig, video:ref.video, utm:ref.utm});
   fetch(API_BASE + '/visit', {method:'POST', body:v, keepalive:true}).catch(e => console.warn('visit не отправлен', e));
-} else if (SCRIPT_URL && fromUrl.tg_id && q.get('preview') !== 'thanks') {
-  const v = new URLSearchParams({event:'visit', tg_id:fromUrl.tg_id, cuid:fromUrl.cuid, video:fromUrl.video, utm:fromUrl.utm});
-  fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', body:v, keepalive:true}).catch(e => console.warn('visit не отправлен', e));
 }
 
 function openM(){ if (!openedAt) openedAt = Date.now(); ov.scrollTop = 0; ov.classList.add('open'); ov.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
